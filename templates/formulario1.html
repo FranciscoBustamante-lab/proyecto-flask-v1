@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario 1</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    {% from "_macro.html" import render_field %}
+    <div class="container"> 
+        <h1>Formulario de Notas</h1>
+        <form method="POST">
+                {{ form.hidden_tag() }}
+                <dl>
+                {{render_field(form.nota1) }}
+                {{render_field(form.nota2) }}
+                {{render_field(form.nota3) }}
+                {{render_field(form.asistencia) }}
+                <input type="submit" class="button" value="Enviar">
+                </dl>
+        </form>
+        {% if estado %}
+        <div style="margin-top: 20px; padding: 15px; background-color: #e6f7ff; border: 1px solid #91d5ff; border-radius: 4px;">
+            <p><strong>Promedio:</strong> {{ promedio }}</p>
+            <p><strong>Estado:</strong> {{ estado }}</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
